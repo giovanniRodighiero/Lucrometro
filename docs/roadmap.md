@@ -81,8 +81,6 @@ Portfolio track (decision 0040): one branch per milestone, from main
   snapshot on branch `premarket`). Built and merged into main 2026-11-25, checked live on the emulator (the price comes from
   one extra quote request during pre-market, `docs/research/data-sources.md`). The four frames moved to "Screens" row 2 and the
   exploration page was deleted (2026-11-25). Not seen live: the strip going away at the open, an exchange holiday, the Italian strings.
-- To investigate, maybe a milestone between M4 and M5: BTPs (0049). Check Yahoo's data for them first; they are
-  quoted per 100 of face value, held as a face value, pay coupons and accrue interest.
 - M5, asset types (0049, 0057): ETF or stock read from Yahoo, a pie or building icon after the code (watchlist,
   details name line, Composition), the piggy bank for the Portfolio tab, and a "By type" section on the Portfolio tab
   (public: % only). Designed in Doop 2026-11-25 (six frames, snapshot on branch `asset-types`). Built there 2026-11-25
@@ -101,7 +99,7 @@ Later (v2 candidates, not in v1 scope)
 - Portfolio value over time (needs historical prices for every ticker) (0049).
 - Trade fees: an optional `fees` column in the trade CSV and the sheet, so realized gains can match the broker
   (0041, 0043).
-- Estimated net realized gains after Italian capital gains tax (26%, 12.5% on government bonds, losses offset) (0043).
+- Estimated net realized gains after Italian capital gains tax (26%, losses offset) (0043).
 - Ask for the fingerprint or phone PIN before switching to private mode (public/private mode starts as a plain tap; reconsider once the idea is validated).
 - More details info: 52-week and day range, distance from the all-time high, multi-period performance with YTD,
   dividends on the chart, delay notice.
