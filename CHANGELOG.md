@@ -3,6 +3,21 @@
 All notable changes to Lucrometro are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions match the app's `versionName`.
 
+## [0.5] - 2026-12-02
+
+### Added
+- Asset type: each ticker shows an ETF or stock icon on the Watchlist, the year detail and the composition, and the
+  details screen names it ("ETF · VanEck Semiconductor UCITS ETF"). The Portfolio tab has a new "By type" section
+  (percentages only in the public view). The Portfolio tab icon is now a piggy bank.
+- Import all trades at once: the Portfolio tab (private view) has an import button for a CSV with many tickers. You
+  review what will be added and what is skipped; a bad row saves nothing. The per-ticker import is unchanged.
+- Pre-market price on the details screen for US tickers while the market is closed, with its change and time.
+
+### Changed
+- The details chart reloads when the header holds a newer trade, so it no longer ends behind the price.
+- Opening a screen, the back arrow and the back swipe use a short slide and fade instead of shrinking the screen.
+- The name on the details screen wraps instead of being cut.
+
 ## [0.4] - 2026-11-24
 
 ### Added

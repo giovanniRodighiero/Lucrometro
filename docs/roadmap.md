@@ -89,7 +89,9 @@ Portfolio track (decision 0040): one branch per milestone, from main
   a ticker of another type. Merged into main 2026-11-25. Doop synced 2026-11-25: every "Screens" frame shows the types and the
   piggy bank (`portfolio-icon` dropped), the `QuoteHeader` name wraps (0058), the six M5 frames moved to rows 1, 2 and 9
   and the M5 page was deleted. Sector, industry and an "Other" type are parked.
-- M6, projection (0049): expected yearly return per ticker, compound growth. Needs its own brainstorm.
+- M6, simulator (decision 0060): what the money could grow to, from a starting amount, a yearly growth, money added
+  each year and a number of years. Scope agreed 2026-11-29; next: design in Doop, then build. Later: inflation, low and
+  high scenarios, a chart.
 - M7, withdrawal simulation (0049): selling a share each year, net cash out vs. remaining growth.
 
 Later (v2 candidates, not in v1 scope)

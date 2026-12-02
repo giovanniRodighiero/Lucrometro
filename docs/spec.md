@@ -1,6 +1,6 @@
 # Lucrometro: how the app works
 
-Up to date with: **0.4** (decisions 0001-0053). This is the current state; read it before the decisions.
+Up to date with: **0.5** (decisions 0001-0059). This is the current state; read it before the decisions.
 The decision numbers in brackets point to the reasoning and the options that were turned down. The starting point
 was [prd.md](prd.md) (v1); where they disagree, this file wins.
 
@@ -18,7 +18,8 @@ was [prd.md](prd.md) (v1); where they disagree, this file wins.
   (0049, 0051). One bar sits under both tabs and stays still; switching tabs is a Material fade-through (out in 90 ms,
   in over 210 ms with a slight zoom). Back on the Portfolio tab goes to the Watchlist first.
 - Details, trades and the year detail are pushed screens without the bar, on a Navigation 3 back stack owned by
-  `MainActivity`, with its default fade (0044). The back stack and the selected tab survive rotation and process death.
+  `MainActivity`. Opening, the back arrow and the back swipe use a Material shared axis on X: a tenth of the width over
+  300 ms, the old screen fading out in 90 ms, the new one in over 210 ms (0044, 0059). The back stack and the selected tab survive rotation and process death.
 
 ## Public and private view
 - A **wallet** button in every top bar switches the view with one tap, no authentication (0040, 0042). Outlined in
@@ -28,7 +29,7 @@ was [prd.md](prd.md) (v1); where they disagree, this file wins.
   adds shares, values, € gains and losses, the trades, the last buy on the chart and the Portfolio's € figures.
 
 ## Watchlist (home screen)
-- One row per ticker in the order it was added: code, name, price in the ticker's own currency, day change as a
+- One row per ticker in the order it was added: code and its type icon (below), name, price in the ticker's own currency, day change as a
   tonal pill (gain, loss or flat; flat when the rounded value is 0.00%). Plain rows, small FAB, no summary card (0007).
 - Day change is measured from the previous session's close (0014).
 - An "Updated" stamp shows the newest fetch time, in the phone's clock (0016, 0031).
@@ -54,8 +55,13 @@ top to bottom (0023, 0035):
 - **Market sheet** (tap the marker): exchange name, full status ("Closed · opens 09:30 EST (15:30)"), trading hours,
   last quote time and the auto-refresh state. A delay row shows only if Yahoo reports one, which it does not today
   (0035, 0037).
-- **Quote header**: name, price, day change pill, and the quote's own time ("Today, 14:32", or the session day when
+- **Quote header**: the name line, which starts with the type ("ETF · VanEck ...", "Stock · Eni S.p.A.") and wraps on
+  as many lines as it needs (0057, 0058); price, day change pill, and the quote's own time ("Today, 14:32", or the session day when
   closed). If the saved quote is stale, it says "Stale since <time>" instead (0023).
+- **Pre-market strip** (US tickers, 0055): a tonal line under the header with "Pre-market", the price, the change from
+  the last regular close and its time in the exchange clock. Shown only while the market is closed and Yahoo reports a
+  pre-market price from the coming session; never for `.MI`. Not saved, not on the chart; the header stays on the last
+  regular session.
 - **Readout** above the chart: 1D shows the previous close; other ranges show "From <price>" and the range change pill.
   While scrubbing it shows the point's time, price and change from the range start (0023, 0028).
 - **Chart**: line and area, coloured by the range's change; gridlines at round prices; drawn on a Canvas, no chart
@@ -69,6 +75,8 @@ top to bottom (0023, 0035):
 - **Your position** card under the range bar (below).
 - **Failure**: the chart area shows "Couldn't fetch" with Retry, never a stale chart. An empty 1D before the first
   trade shows "No trades yet" (0022, 0027).
+- If the saved quote is from a later trade than the chart's response, the selected range is fetched again once, past the
+  cache, and the old chart stays until it arrives (0056). Not during auto-refresh.
 - A fresh 1D response also updates the ticker's saved quote, so the header and the watchlist row follow the chart
   (0029).
 
@@ -154,6 +162,19 @@ top to bottom (0023, 0035):
 - Known limit: Yahoo's closes are split-adjusted while trades are in real shares, so a split after a trade misstates
   the years before it (0052).
 
+- **By type** (0057): between Growth by year and Composition, one row per type held (ETFs, then Stocks): icon, count,
+  weight in % and a bar, plus the value in private. Public shows the percentages. Types other than ETF and stock are
+  left out.
+- **Import** (private, 0054): an import icon in the top bar (and a button on the empty tab) loads one CSV with many
+  tickers, in the same format as the per-ticker import. After a review dialog (new trades per ticker with shares and
+  average after, and what is skipped: tickers not on the watchlist, ids already saved) it saves all or nothing in one
+  transaction. A bad row, a ticker going below 0 shares or a trade dated in the future saves nothing.
+
+## Asset type (0057)
+Read from Yahoo and saved with the ticker, never typed. Only ETF and stock are shown: a 16dp icon after the code
+(`pie_chart` for ETFs, `business` for stocks) on the watchlist, year detail and Composition. The Portfolio tab's own
+icon is a piggy bank.
+
 ## Auto-refresh (details screen)
 - Off each time the screen opens. The sync button starts it while the market is open (0035).
 - Every 15 s from the end of the previous fetch, one 1D chart request per poll. That updates the header, the saved
@@ -169,8 +190,8 @@ top to bottom (0023, 0035):
 - **Yahoo** via Cronet (Chrome's network stack), because Yahoo refuses non-browser TLS fingerprints. Cookie, then
   crumb, then the chart endpoint. A rejected session is renewed and retried once; a 429 is not (0001, 0013).
 - **One request at a time**: `SourceGate`, a cancellable lock shared by every repository (0016, 0030).
-- **Room** (schema v7): the watchlist with each ticker's last quote and list position, the typed average, the trades,
-  and each ticker's year-end prices with the years they cover. Chart points are not stored (0015, 0016, 0031, 0036,
+- **Room** (schema v8): the watchlist with each ticker's last quote and list position, the typed average, the trades,
+  each ticker's year-end prices with the years they cover, and its type. Chart points are not stored (0015, 0016, 0031, 0036,
   0040, 0042, 0052). Removing a ticker deletes its average and trades with it (Undo puts them back); its year-end prices
   are market data and stay.
 - **Session cache** in memory: chart responses per ticker and range, 2 minutes for 1D and 5D, 1 hour for the rest.
