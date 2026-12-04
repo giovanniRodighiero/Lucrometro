@@ -3,6 +3,14 @@
 All notable changes to Lucrometro are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions match the app's `versionName`.
 
+## [0.6] - 2026-12-04
+
+### Added
+- Simulator, opened from the Portfolio tab (private view): what your money could grow to, from a starting amount
+  (pre-filled with your portfolio's total), the money you add each year, a yearly growth and a number of years. It
+  shows the final value, how much of it you put in and how much is growth, and every year along the way. MSCI World
+  historical returns can fill in the growth. Results are estimates, before taxes.
+
 ## [0.5] - 2026-12-02
 
 ### Added

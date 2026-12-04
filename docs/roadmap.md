@@ -93,8 +93,8 @@ Portfolio track (decision 0040): one branch per milestone, from main
   each year and a number of years. Scope agreed 2026-11-29, designed in Doop the same day (page "M6 · Simulator
   explorations"), signed off, built and merged into main 2026-12-04 (decision 0061). Checked on the
   emulator: empty and pre-filled start, typed amounts, both dialogs, over the limit, year list, rotation, dark, Italian,
-  200% font. Untested: TalkBack, slider dragging, process death. To do: move the frames into "Screens" and export the
-  snapshot. Later: inflation, low and high scenarios, a chart.
+  200% font. Untested: TalkBack, slider dragging, process death. Doop synced 2026-12-04: the nine frames are row 10 of "Screens",
+  the private Portfolio frames show the Simulator row, the exploration page is deleted. To do: export the snapshot. Later: inflation, low and high scenarios, a chart.
 - M7, withdrawal simulation (0049): selling a share each year, net cash out vs. remaining growth.
 
 Later (v2 candidates, not in v1 scope)

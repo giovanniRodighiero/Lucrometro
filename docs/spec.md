@@ -1,6 +1,6 @@
 # Lucrometro: how the app works
 
-Up to date with: **0.5** (decisions 0001-0059). This is the current state; read it before the decisions.
+Up to date with: **0.6** (decisions 0001-0061). This is the current state; read it before the decisions.
 The decision numbers in brackets point to the reasoning and the options that were turned down. The starting point
 was [prd.md](prd.md) (v1); where they disagree, this file wins.
 
@@ -17,7 +17,7 @@ was [prd.md](prd.md) (v1); where they disagree, this file wins.
 - Two top-level tabs in a Material 3 navigation bar: **Watchlist** and **Portfolio**, in public and private alike
   (0049, 0051). One bar sits under both tabs and stays still; switching tabs is a Material fade-through (out in 90 ms,
   in over 210 ms with a slight zoom). Back on the Portfolio tab goes to the Watchlist first.
-- Details, trades and the year detail are pushed screens without the bar, on a Navigation 3 back stack owned by
+- Details, trades, the year detail and the simulator are pushed screens without the bar, on a Navigation 3 back stack owned by
   `MainActivity`. Opening, the back arrow and the back swipe use a Material shared axis on X: a tenth of the width over
   300 ms, the old screen fading out in 90 ms, the new one in over 210 ms (0044, 0059). The back stack and the selected tab survive rotation and process death.
 
@@ -169,6 +169,18 @@ top to bottom (0023, 0035):
   tickers, in the same format as the per-ticker import. After a review dialog (new trades per ticker with shares and
   average after, and what is skipped: tickers not on the watchlist, ids already saved) it saves all or nothing in one
   transaction. A bad row, a ticker going below 0 shares or a trade dated in the future saves nothing.
+
+## Simulator (private, 0060, 0061)
+- Opened from a "Simulator" row under the Portfolio tab's total card (or under the empty card).
+- **Inputs**: the starting amount (pre-filled once with the total value; empty with no holdings), the money added each
+  year, the growth a year (0 to 15%, default 6.68%) and the number of years (1 to 40, default 20). Amounts go up to
+  100,000,000; growth and years have a slider, and a pencil that opens a dialog for an exact value. Nothing is saved.
+- **Presets**: MSCI World in EUR, net returns, annualized as of 30 Oct 2026: since 2000 6.68%, 10 years 12.74%,
+  5 years 11.29%. Saved in the app and updated by hand; no request is made.
+- **Math**: a twelfth of the yearly addition at the end of each month, compounding at the monthly equivalent of the
+  yearly growth. Results are before taxes, in whole euros.
+- **Outputs**: the final value, the total put in (starting amount included) and the growth with a bar splitting them,
+  then one row per year. A field over the limit shows dashes; nothing put in shows zeros and a hint.
 
 ## Asset type (0057)
 Read from Yahoo and saved with the ticker, never typed. Only ETF and stock are shown: a 16dp icon after the code
