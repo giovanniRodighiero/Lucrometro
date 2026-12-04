@@ -326,4 +326,43 @@
     <string name="by_value">per valore</string>
     <string name="type_etfs">ETF</string>
     <string name="type_stocks">Azioni</string>
+    <!-- Growth simulator (decisions 0060, 0061). -->
+    <string name="sim_title">Simulatore</string>
+    <string name="sim_entry_body">Guarda quanto potrebbero crescere i tuoi soldi</string>
+    <string name="sim_start">Inizio (EUR)</string>
+    <string name="sim_added">Aggiunti l\'anno (EUR)</string>
+    <string name="sim_portfolio_today">Portafoglio oggi</string>
+    <string name="sim_no_holdings">Ancora nessun titolo</string>
+    <string name="sim_a_month">%1$s al mese</string>
+    <string name="sim_amount_max">Fino a 100.000.000</string>
+    <string name="sim_growth">Crescita annua</string>
+    <string name="sim_years">Anni</string>
+    <string name="sim_preset_since_2000">Dal 2000 · %1$s%%</string>
+    <string name="sim_preset_10_years">10 anni · %1$s%%</string>
+    <string name="sim_preset_5_years">5 anni · %1$s%%</string>
+    <string name="sim_source">MSCI World in EUR, rendimenti netti. Scheda MSCI, 30 ott 2026.</string>
+    <string name="sim_percent">Percentuale</string>
+    <string name="sim_years_field">Numero di anni</string>
+    <string name="sim_growth_range">Da 0 a 15</string>
+    <string name="sim_years_range">Scegli da 1 a 40</string>
+    <string name="sim_type_value">Scrivi un valore: %1$s</string>
+    <string name="sim_set">Imposta</string>
+    <string name="sim_put_in">Totale versato</string>
+    <string name="sim_growth_part">Crescita</string>
+    <string name="sim_part_share">%1$s · %2$d%%</string>
+    <string name="sim_plus">+%1$s</string>
+    <string name="sim_none">—</string>
+    <string name="sim_note">Al lordo delle tasse. Una stima, non una previsione. Il rendimento di un fondo differisce dall\'indice (per i costi, ad esempio).</string>
+    <string name="sim_year_by_year">Anno per anno</string>
+    <string name="sim_row_growth">Crescita %1$s</string>
+    <string name="sim_fix_field">Correggi il campo evidenziato per vedere gli anni.</string>
+    <string name="sim_enter_amount">Inserisci un importo iniziale o una somma aggiunta ogni anno.</string>
+    <plurals name="sim_in_years">
+        <item quantity="one">Tra %1$d anno, nel %2$d</item>
+        <item quantity="other">Tra %1$d anni, nel %2$d</item>
+    </plurals>
+    <plurals name="sim_after_years">
+        <item quantity="one">Dopo %1$d anno</item>
+        <item quantity="other">Dopo %1$d anni</item>
+    </plurals>
 </resources>

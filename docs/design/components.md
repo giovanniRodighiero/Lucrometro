@@ -15,6 +15,7 @@ are listed under each screen.
 | `PositionCard` | `ui/details/PositionCard.kt` (`Column` on `surfaceContainerLow`; decisions 0033, 0036); the add/edit sheet is `ui/details/PositionSheet.kt` (`ModalBottomSheet`, stock `DatePickerDialog`) |
 | `RangeTab` | `ui/details/RangeBar.kt`: a `Row` of `selectable` cells in a `selectableGroup`, `Role.RadioButton` (decision 0026) |
 | `Fab` | Material 3 `FloatingActionButton` |
+| `SimResult`, `SimYearRow`, `SimSlider`, `PresetChip` | `ui/simulator/SimulatorScreen.kt`: `ResultCard`, `YearRow`, `SliderInput` (stock `Slider`, `TextButton` with the pencil) and stock `FilterChip`; `NumberPad` is the system keyboard (decision 0061) |
 | `BottomSheet`, `TextField`, `Button` | `ModalBottomSheet`, `OutlinedTextField`, `Button`/`TextButton` (decision 0013) |
 | `StatusBar`, `Keyboard` | Drawn by Android; not ported |
 

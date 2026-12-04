@@ -90,8 +90,11 @@ Portfolio track (decision 0040): one branch per milestone, from main
   piggy bank (`portfolio-icon` dropped), the `QuoteHeader` name wraps (0058), the six M5 frames moved to rows 1, 2 and 9
   and the M5 page was deleted. Sector, industry and an "Other" type are parked.
 - M6, simulator (decision 0060): what the money could grow to, from a starting amount, a yearly growth, money added
-  each year and a number of years. Scope agreed 2026-11-29; next: design in Doop, then build. Later: inflation, low and
-  high scenarios, a chart.
+  each year and a number of years. Scope agreed 2026-11-29, designed in Doop the same day (page "M6 · Simulator
+  explorations"), signed off, built and merged into main 2026-12-04 (decision 0061). Checked on the
+  emulator: empty and pre-filled start, typed amounts, both dialogs, over the limit, year list, rotation, dark, Italian,
+  200% font. Untested: TalkBack, slider dragging, process death. To do: move the frames into "Screens" and export the
+  snapshot. Later: inflation, low and high scenarios, a chart.
 - M7, withdrawal simulation (0049): selling a share each year, net cash out vs. remaining growth.
 
 Later (v2 candidates, not in v1 scope)

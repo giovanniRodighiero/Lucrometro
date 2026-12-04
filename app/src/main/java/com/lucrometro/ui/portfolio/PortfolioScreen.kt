@@ -45,6 +45,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -89,6 +90,7 @@ fun PortfolioScreen(
     onPrivateChange: (Boolean) -> Unit,
     onOpenTicker: (String) -> Unit,
     onOpenYear: (Int) -> Unit,
+    onOpenSimulator: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.onShown() }
@@ -160,7 +162,7 @@ fun PortfolioScreen(
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = padding.calculateBottomPadding() + 16.dp),
             ) {
-                content(current, private, formats, times, onOpenTicker, onOpenYear, openCsv)
+                content(current, private, formats, times, onOpenTicker, onOpenYear, onOpenSimulator, openCsv)
             }
         }
     }
@@ -176,15 +178,20 @@ private fun LazyListScope.content(
     times: TimeFormats,
     onOpenTicker: (String) -> Unit,
     onOpenYear: (Int) -> Unit,
+    onOpenSimulator: () -> Unit,
     onImport: () -> Unit,
 ) {
     val portfolio = state.portfolio
     if (portfolio.counted.isEmpty()) {
         item { EmptyCard(onImport.takeIf { private }) }
-        if (private) notCounted(portfolio, onOpenTicker)
+        if (private) {
+            item { SimulatorRow(onOpenSimulator) }
+            notCounted(portfolio, onOpenTicker)
+        }
         return
     }
     item { SummaryCard(portfolio, private, formats, times) }
+    if (private) item { SimulatorRow(onOpenSimulator) }
     item { SectionHeader(stringResource(R.string.growth_title), stringResource(R.string.growth_subtitle)) }
     val loading = state.loading
     if (loading != null) {
@@ -374,6 +381,32 @@ private fun SummaryCard(portfolio: Portfolio, private: Boolean, formats: QuoteFo
                 Text(formats.money(portfolio.invested, EUR), style = MaterialTheme.typography.bodyMedium)
             }
         }
+    }
+}
+
+/** The way into the simulator (decision 0061), private only: it starts from the total in euros. */
+@Composable
+private fun SimulatorRow(onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(colors.secondaryContainer)
+            .clickable(onClick = onClick)
+            .heightIn(min = 72.dp)
+            .semantics(mergeDescendants = true) {}
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(R.drawable.ic_trending_up), null, tint = colors.onSecondaryContainer)
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.sim_title), style = MaterialTheme.typography.titleMedium, color = colors.onSecondaryContainer)
+            Text(stringResource(R.string.sim_entry_body), style = MaterialTheme.typography.bodySmall, color = colors.onSecondaryContainer)
+        }
+        Icon(painterResource(R.drawable.ic_chevron_right), null, tint = colors.onSecondaryContainer)
     }
 }
 

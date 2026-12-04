@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
@@ -38,6 +39,7 @@ import com.lucrometro.ui.common.MainTab
 import com.lucrometro.ui.details.DetailsScreen
 import com.lucrometro.ui.portfolio.PortfolioScreen
 import com.lucrometro.ui.portfolio.PortfolioViewModel
+import com.lucrometro.ui.simulator.SimulatorScreen
 import com.lucrometro.ui.theme.LucrometroTheme
 import com.lucrometro.ui.trades.TradesScreen
 import com.lucrometro.ui.watchlist.WatchlistScreen
@@ -53,9 +55,10 @@ sealed interface Screen {
     data class Details(val code: String) : Screen
     data class Trades(val code: String) : Screen
     data class Year(val year: Int) : Screen
+    data object Simulator : Screen
 }
 
-// Saved as plain strings, so the keys need no serialization plugin: "W", "D:ENI.MI", "T:ENI.MI", "Y:2025".
+// Saved as plain strings, so the keys need no serialization plugin: "W", "D:ENI.MI", "T:ENI.MI", "Y:2025", "S".
 private val BackStackSaver = listSaver<SnapshotStateList<Screen>, String>(
     save = { stack ->
         stack.map {
@@ -64,6 +67,7 @@ private val BackStackSaver = listSaver<SnapshotStateList<Screen>, String>(
                 is Screen.Details -> "D:${it.code}"
                 is Screen.Trades -> "T:${it.code}"
                 is Screen.Year -> "Y:${it.year}"
+                Screen.Simulator -> "S"
             }
         }
     },
@@ -73,6 +77,7 @@ private val BackStackSaver = listSaver<SnapshotStateList<Screen>, String>(
                 "D" -> Screen.Details(it.substringAfter(':'))
                 "T" -> Screen.Trades(it.substringAfter(':'))
                 "Y" -> it.substringAfter(':').toIntOrNull()?.let(Screen::Year) ?: Screen.Home
+                "S" -> Screen.Simulator
                 else -> Screen.Home
             }
         }.toMutableStateList()
@@ -150,6 +155,7 @@ class MainActivity : ComponentActivity() {
                                                 onPrivateChange = { private = it },
                                                 onOpenTicker = { backStack.add(Screen.Details(it)) },
                                                 onOpenYear = { backStack.add(Screen.Year(it)) },
+                                                onOpenSimulator = { backStack.add(Screen.Simulator) },
                                             )
                                         }
                                     }
@@ -167,6 +173,13 @@ class MainActivity : ComponentActivity() {
                                     // Restored straight onto a year (process death): the tab never ran, so load here too.
                                     LaunchedEffect(portfolio) { portfolio.onShown() }
                                     YearDetailScreen(screen.year, onBack = { backStack.removeLastOrNull() })
+                                }
+                                Screen.Simulator -> {
+                                    val state by portfolio.state.collectAsStateWithLifecycle()
+                                    SimulatorScreen(
+                                        portfolioValue = state?.portfolio?.value,
+                                        onBack = { backStack.removeLastOrNull() },
+                                    )
                                 }
                             }
                         }

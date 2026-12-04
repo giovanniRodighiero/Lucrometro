@@ -74,6 +74,9 @@ class QuoteFormats(private val locale: Locale) {
      */
     fun amountChange(quote: Quote, value: Double): AmountChange = amountChange(priceFormat(quote), value)
 
+    /** [value] without decimals or currency: the simulator's estimates (decision 0061). */
+    fun wholeNumber(value: Double): String = whole.format(value)
+
     private val cents = fixed(2)
 
     /** An amount of money summed over tickers (the portfolio, decision 0051): 2 decimals, without the currency. */

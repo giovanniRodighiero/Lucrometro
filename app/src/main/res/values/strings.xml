@@ -348,4 +348,43 @@
     <string name="by_value">by value</string>
     <string name="type_etfs">ETFs</string>
     <string name="type_stocks">Stocks</string>
+    <!-- Growth simulator (decisions 0060, 0061). -->
+    <string name="sim_title">Simulator</string>
+    <string name="sim_entry_body">See what your money could grow to</string>
+    <string name="sim_start">Start (EUR)</string>
+    <string name="sim_added">Added a year (EUR)</string>
+    <string name="sim_portfolio_today">Portfolio today</string>
+    <string name="sim_no_holdings">No holdings yet</string>
+    <string name="sim_a_month">%1$s a month</string>
+    <string name="sim_amount_max">Up to 100,000,000</string>
+    <string name="sim_growth">Growth a year</string>
+    <string name="sim_years">Years</string>
+    <string name="sim_preset_since_2000">Since 2000 · %1$s%%</string>
+    <string name="sim_preset_10_years">10 years · %1$s%%</string>
+    <string name="sim_preset_5_years">5 years · %1$s%%</string>
+    <string name="sim_source">MSCI World in EUR, net returns. MSCI factsheet, 30 Oct 2026.</string>
+    <string name="sim_percent">Percent</string>
+    <string name="sim_years_field">Number of years</string>
+    <string name="sim_growth_range">From 0 to 15</string>
+    <string name="sim_years_range">Choose from 1 to 40</string>
+    <string name="sim_type_value">Type a value: %1$s</string>
+    <string name="sim_set">Set</string>
+    <string name="sim_put_in">Total put in</string>
+    <string name="sim_growth_part">Growth</string>
+    <string name="sim_part_share">%1$s · %2$d%%</string>
+    <string name="sim_plus">+%1$s</string>
+    <string name="sim_none">—</string>
+    <string name="sim_note">Before taxes. An estimate, not a forecast. A fund\'s return differs from the index (fees, for example).</string>
+    <string name="sim_year_by_year">Year by year</string>
+    <string name="sim_row_growth">Growth %1$s</string>
+    <string name="sim_fix_field">Fix the highlighted field to see the years.</string>
+    <string name="sim_enter_amount">Enter a starting amount or money added each year.</string>
+    <plurals name="sim_in_years">
+        <item quantity="one">In %1$d year, in %2$d</item>
+        <item quantity="other">In %1$d years, in %2$d</item>
+    </plurals>
+    <plurals name="sim_after_years">
+        <item quantity="one">After %1$d year</item>
+        <item quantity="other">After %1$d years</item>
+    </plurals>
 </resources>
